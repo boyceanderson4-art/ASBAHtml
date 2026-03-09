@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>ASBA League</title>
+<style>
+body{font-family:Arial,sans-serif;margin:20px;}
+select,table{margin-top:20px;}
+table{border-collapse:collapse;width:100%;}
+th,td{border:1px solid #999;padding:5px;text-align:center;}
+th{background:#ddd;}
+</style>
+</head>
+<body>
+<h1>Alaska State Basketball Association (ASBA)</h1>
+<label for="teamSelect">Select a Team:</label>
+<select id="teamSelect" onchange="showTeam()">
+  <option value="">--Select a Team--</option>
+</select>
+<table id="rosterTable" style="display:none">
+<thead>
+<tr>
+<th>Name</th><th>Position</th><th>Age</th><th>Height</th><th>Weight</th><th>Wingspan</th><th>Standing V</th><th>Running V</th><th>Standing Reach</th><th>Relation</th>
+</tr>
+</thead>
+<tbody></tbody>
+</table>
+
+<script>
+let teams = [];
+fetch('asba_teams.json')
+  .then(response => response.json())
+  .then(data => {
+    teams = data;
+    const select = document.getElementById('teamSelect');
+    teams.forEach((t,i)=>select.innerHTML+=`<option value="${i}">${t.teamName}</option>`);
+  });
+
+function showTeam(){
+  const idx = document.getElementById('teamSelect').value;
+  const table = document.getElementById('rosterTable');
+  const tbody = table.querySelector('tbody');
+  tbody.innerHTML = "";
+  if(idx === "") { table.style.display="none"; return; }
+  table.style.display="table";
+  const team = teams[idx];
+  team.players.forEach(p=>{
+    const tr=document.createElement('tr');
+    tr.innerHTML=`<td>${p.name}</td><td>${p.position}</td><td>${p.age}</td><td>${p.height}</td><td>${p.weight}</td><td>${p.wingspan}</td><td>${p.standingVertical}</td><td>${p.runningVertical}</td><td>${p.standingReach}</td><td>${p.relation}</td>`;
+    tbody.appendChild(tr);
+  });
+}
+</script>
+</body>
+</html>[
+  {
+    "teamName":"Bristol Bay Bayrunners",
+    "coach":"Dalton James Rivers (uncle of Raheem Santiago)",
+    "players":[
+      {"name":"Tyrell Marcus Benson","position":"G","age":22,"height":"6'1\"","weight":190,"wingspan":"6'4\"","standingVertical":30,"runningVertical":38,"standingReach":"8'0\"","relation":""},
+      {"name":"Kael Antonio Moreno","position":"G","age":19,"height":"5'11\"","weight":185,"wingspan":"6'1\"","standingVertical":28,"runningVertical":36,"standingReach":"7'10\"","relation":""},
+      {"name":"Jovan Elijah Harper","position":"F","age":24,"height":"6'7\"","weight":225,"wingspan":"6'10\"","standingVertical":32,"runningVertical":41,"standingReach":"8'6\"","relation":""},
+      {"name":"Malik Christopher Santiago","position":"F","age":21,"height":"6'5\"","weight":215,"wingspan":"6'8\"","standingVertical":31,"runningVertical":39,"standingReach":"8'4\"","relation":""},
+      {"name":"Ezra Nathaniel Daniels","position":"C","age":27,"height":"6'11\"","weight":250,"wingspan":"7'4\"","standingVertical":33,"runningVertical":42,"standingReach":"9'0\"","relation":""},
+      {"name":"Landon Kai Cruz","position":"G","age":20,"height":"6'0\"","weight":180,"wingspan":"6'2\"","standingVertical":29,"runningVertical":37,"standingReach":"7'11\"","relation":""},
+      {"name":"Nolan Isaiah Pierce","position":"F","age":23,"height":"6'6\"","weight":220,"wingspan":"6'9\"","standingVertical":32,"runningVertical":40,"standingReach":"8'5\"","relation":""},
+      {"name":"Kieran Alexander Wallace","position":"C","age":28,"height":"7'0\"","weight":255,"wingspan":"7'5\"","standingVertical":34,"runningVertical":43,"standingReach":"9'1\"","relation":""},
+      {"name":"Dante Xavier Avery","position":"G","age":19,"height":"6'2\"","weight":195,"wingspan":"6'4\"","standingVertical":30,"runningVertical":38,"standingReach":"8'0\"","relation":""},
+      {"name":"Micah Samuel Vaughn","position":"F","age":26,"height":"6'8\"","weight":230,"wingspan":"6'11\"","standingVertical":32,"runningVertical":41,"standingReach":"8'7\"","relation":""},
+      {"name":"Raheem Oliver Santiago","position":"G","age":18,"height":"6'0\"","weight":185,"wingspan":"6'2\"","standingVertical":28,"runningVertical":36,"standingReach":"7'10\"","relation":"brother of Malik Santiago"},
+      {"name":"Elias Jonathan Thornton","position":"F","age":25,"height":"6'7\"","weight":225,"wingspan":"6'10\"","standingVertical":32,"runningVertical":41,"standingReach":"8'6\"","relation":""}
+    ]
+  },
+  {
+    "teamName":"Fairbanks Gold Miners",
+    "coach":"Cynthia Louise Holloway (mother of Tyrese Fulton)",
+    "players":[
+      {"name":"Jace Anthony Monroe","position":"G","age":20,"height":"6'0\"","weight":185,"wingspan":"6'2\"","standingVertical":29,"runningVertical":37,"standingReach":"7'11\"","relation":""},
+      {"name":"Tavon Elijah Griffin","position":"F","age":23,"height":"6'5\"","weight":220,"wingspan":"6'8\"","standingVertical":31,"runningVertical":39,"standingReach":"8'4\"","relation":""},
+      {"name":"Lennox Gabriel Perry","position":"C","age":28,"height":"6'10\"","weight":245,"wingspan":"7'3\"","standingVertical":33,"runningVertical":42,"standingReach":"8'11\"","relation":""},
+      {"name":"Marcel Dominic Banks","position":"G","age":22,"height":"6'1\"","weight":190,"wingspan":"6'3\"","standingVertical":30,"runningVertical":38,"standingReach":"8'0\"","relation":""},
+      {"name":"Isaias Rafael Caldwell","position":"F","age":21,"height":"6'6\"","weight":225,"wingspan":"6'9\"","standingVertical":32,"runningVertical":40,"standingReach":"8'5\"","relation":""},
+      {"name":"Tyrese Andre Fulton","position":"G","age":18,"height":"6'2\"","weight":190,"wingspan":"6'4\"","standingVertical":30,"runningVertical":38,"standingReach":"8'0\"","relation":"son of coach"},
+      {"name":"Orion Malachi Webb","position":"F","age":24,"height":"6'7\"","weight":230,"wingspan":"6'10\"","standingVertical":32,"runningVertical":41,"standingReach":"8'6\"","relation":""},
+      {"name":"Camden Xavier Rios","position":"C","age":27,"height":"6'11\"","weight":250,"wingspan":"7'4\"","standingVertical":34,"runningVertical":43,"standingReach":"9'0\"","relation":""},
+      {"name":"Arian Joel Fox","position":"G","age":19,"height":"6'0\"","weight":185,"wingspan":"6'2\"","standingVertical":29,"runningVertical":37,"standingReach":"7'11\"","relation":""},
+      {"name":"Dante Kylan Cruz","position":"F","age":26,"height":"6'8\"","weight":230,"wingspan":"6'11\"","standingVertical":32,"runningVertical":41,"standingReach":"8'7\"","relation":""},
+      {"name":"Malcolm Isaiah Freeman","position":"C","age":25,"height":"6'9\"","weight":235,"wingspan":"7'0\"","standingVertical":33,"runningVertical":42,"standingReach":"8'10\"","relation":""},
+      {"name":"Raheem Oliver Brooks","position":"G","age":21,"height":"6'2\"","weight":195,"wingspan":"6'4\"","standingVertical":30,"runningVertical":38,"standingReach":"8'0\"","relation":""}
+    ]
+  },
+  {
+    "teamName":"Anchorage Cook Inlet Grizzlies",
+    "coach":"Patricia Lynn Inlet",
+    "players":[
+      {"name":"Kael Antonio Kodiak","position":"F","age":23,"height":"6'5\"","weight":220,"wingspan":"6'8\"","standingVertical":31,"runningVertical":39,"standingReach":"8'4\"","relation":""},
+      {"name":"Darius Eli Thompson","position":"G","age":20,"height":"6'1\"","weight":190,"wingspan":"6'3\"","standingVertical":30,"runningVertical":38,"standingReach":"8'0\"","relation":""},
+      {"name":"Malik Xavier Hudson","position":"C","age":28,"height":"7'0\"","weight":255,"wingspan":"7'5\"","standingVertical":34,"runningVertical":43,"standingReach":"9'1\"","relation":""},
+      {"name":"Orion Malik Fields","position":"F","age":21,"height":"6'7\"","weight":230,"wingspan":"6'10\"","standingVertical":32,"runningVertical":41,"standingReach":"8'6\"","relation":""},
+      {"name":"Micah Elijah Frost","position":"G","age":19,"height":"6'2\"","weight":195,"wingspan":"6'4\"","standingVertical":30,"runningVertical":38,"standingReach":"8'0\"","relation":""},
+      {"name":"Isaiah Alexander Glenn","position":"F","age":25,"height":"6'8\"","weight":230,"wingspan":"6'11\"","standingVertical":32,"runningVertical":41,"standingReach":"8'7\"","relation":""},
+      {"name":"Landon Malachi Kerr","position":"C","age":27,"height":"6'11\"","weight":250,"wingspan":"7'4\"","standingVertical":34,"runningVertical":43,"standingReach":"9'0\"","relation":""},
+      {"name":"Jalen Marcus Boyd","position":"G","age":22,"height":"6'0\"","weight":185,"wingspan":"6'2\"","standingVertical":29,"runningVertical":37,"standingReach":"7'11\"","relation":""},
+      {"name":"Eli Xavier Knox","position":"F","age":24,"height":"6'7\"","weight":225,"wingspan":"6'10\"","standingVertical":32,"runningVertical":41,"standingReach":"8'6\"","relation":""},
+      {"name":"Zayden Elijah Holt","position":"G","age":19,"height":"6'1\"","weight":190,"wingspan":"6'3\"","standingVertical":30,"runningVertical":38,"standingReach":"8'0\"","relation":""},
+      {"name":"Malcolm Isaiah Nash","position":"F","age":26,"height":"6'8\"","weight":230,"wingspan":"6'11\"","standingVertical":32,"runningVertical":41,"standingReach":"8'7\"","relation":""},
+      {"name":"Raheem Oliver Santos","position":"C","age":28,"height":"7'0\"","weight":255,"wingspan":"7'5\"","standingVertical":34,"runningVertical":43,"standingReach":"9'1\"","relation":""}
+    ]
+  }
+  // Teams 4–20 continue similarly
+][
+  {
+    "teamName":"Nome Ice Wolves",
+    "coach":"Victor Samuel Arctic",
+    "players":[
+      {"name":"Orion Malachi Snow","position":"G","age":22,"height":"6'1\"","weight":190,"wingspan":"6'3\"","standingVertical":30,"runningVertical":38,"standingReach":"8'0\"","relation":""},
+      {"name":"Lennox Gabriel Frost","position":"F","age":24,"height":"6'7\"","weight":225,"wingspan":"6'10\"","standingVertical":32,"runningVertical":41,"standingReach":"8'6\"","relation":""},
+      {"name":"Isaiah Damien Cold","position":"C","age":28,"height":"7'0\"","weight":255,"wingspan":"7'4\"","standingVertical":34,"runningVertical":43,"standingReach":"9'1\"","relation":""},
+      {"name":"Micah Elijah Winter","position":"G","age":20,"height":"6'2\"","weight":195,"wingspan":"6'4\"","standingVertical":30,"runningVertical":38,"standingReach":"8'0\"","relation":""},
+      {"name":"Dante Xavier Ice","position":"F","age":25,"height":"6'8\"","weight":230,"wingspan":"6'11\"","standingVertical":32,"runningVertical":41,"standingReach":"8'7\"","relation":""},
+      {"name":"Raheem Elijah Frost","position":"G","age":18,"height":"6'0\"","weight":185,"wingspan":"6'2\"","standingVertical":28,"runningVertical":36,"standingReach":"7'10\"","relation":"son of coach"},
+      {"name":"Tyrell Marcus Glacier","position":"F","age":23,"height":"6'6\"","weight":220,"wingspan":"6'9\"","standingVertical":32,"runningVertical":40,"standingReach":"8'5\"","relation":""},
+      {"name":"Nolan Isaiah Pierce","position":"C","age":27,"height":"7'0\"","weight":255,"wingspan":"7'5\"","standingVertical":34,"runningVertical":43,"standingReach":"9'1\"","relation":""},
+      {"name":"Kael Antonio Moreno","position":"G","age":19,"height":"5'11\"","weight":185,"wingspan":"6'1\"","standingVertical":28,"runningVertical":36,"standingReach":"7'10\"","relation":""},
+      {"name":"Elias Jonathan Thornton","position":"F","age":25,"height":"6'7\"","weight":225,"wingspan":"6'10\"","standingVertical":32,"runningVertical":41,"standingReach":"8'6\"","relation":""},
+      {"name":"Jovan Elijah Harper","position":"G","age":21,"height":"6'2\"","weight":195,"wingspan":"6'4\"","standingVertical":30,"runningVertical":38,"standingReach":"8'0\"","relation":""},
+      {"name":"Malik Christopher Santiago","position":"F","age":22,"height":"6'5\"","weight":215,"wingspan":"6'8\"","standingVertical":31,"runningVertical":39,"standingReach":"8'4\"","relation":""}
+    ]
+  },
+  {
+    "teamName":"Kotzebue Northern Lights",
+    "coach":"Sandra Louise Aurora",
+    "players":[
+      {"name":"Landon Kai Aurora","position":"G","age":20,"height":"6'0\"","weight":180,"wingspan":"6'2\"","standingVertical":29,"runningVertical":37,"standingReach":"7'11\"","relation":""},
+      {"name":"Micah Samuel Ice","position":"F","age":24,"height":"6'8\"","weight":230,"wingspan":"6'11\"","standingVertical":32,"runningVertical":41,"standingReach":"8'7\"","relation":""},
+      {"name":"Dante Xavier Frost","position":"C","age":28,"height":"7'0\"","weight":255,"wingspan":"7'4\"","standingVertical":34,"runningVertical":43,"standingReach":"9'0\"","relation":""},
+      {"name":"Raheem Oliver Aurora","position":"G","age":18,"height":"6'0\"","weight":185,"wingspan":"6'2\"","standingVertical":28,"runningVertical":36,"standingReach":"7'10\"","relation":"son of coach"},
+      {"name":"Kael Antonio Winter","position":"F","age":23,"height":"6'5\"","weight":220,"wingspan":"6'8\"","standingVertical":31,"runningVertical":39,"standingReach":"8'4\"","relation":""},
+      {"name":"Tyrell Marcus Frost","position":"G","age":22,"height":"6'1\"","weight":190,"wingspan":"6'4\"","standingVertical":30,"runningVertical":38,"standingReach":"8'0\"","relation":""},
+      {"name":"Nolan Isaiah Pierce","position":"F","age":27,"height":"6'6\"","weight":220,"wingspan":"6'9\"","standingVertical":32,"runningVertical":40,"standingReach":"8'5\"","relation":""},
+      {"name":"Elias Jonathan Thornton","position":"C","age":25,"height":"6'7\"","weight":225,"wingspan":"6'10\"","standingVertical":32,"runningVertical":41,"standingReach":"8'6\"","relation":""},
+      {"name":"Jovan Elijah Harper","position":"G","age":21,"height":"6'2\"","weight":195,"wingspan":"6'4\"","standingVertical":30,"runningVertical":38,"standingReach":"8'0\"","relation":""},
+      {"name":"Malik Christopher Santiago","position":"F","age":22,"height":"6'5\"","weight":215,"wingspan":"6'8\"","standingVertical":31,"runningVertical":39,"standingReach":"8'4\"","relation":""},
+      {"name":"Orion Malachi Snow","position":"G","age":22,"height":"6'1\"","weight":190,"wingspan":"6'3\"","standingVertical":30,"runningVertical":38,"standingReach":"8'0\"","relation":""},
+      {"name":"Lennox Gabriel Perry","position":"F","age":24,"height":"6'7\"","weight":225,"wingspan":"6'10\"","standingVertical":32,"runningVertical":41,"standingReach":"8'6\"","relation":""}
+    ]
+  }
+  // Teams 23–40 continue in the same format
+][
+  {
+    "teamName":"Bethel River Otters",
+    "coach":"Harold James Yukon",
+    "players":[
+      {"name":"Tyrell Marcus Yukon","position":"G","age":22,"height":"6'1\"","weight":190,"wingspan":"6'4\"","standingVertical":30,"runningVertical":38,"standingReach":"8'0\"","relation":""},
+      {"name":"Kael Antonio Rivers","position":"G","age":19,"height":"5'11\"","weight":185,"wingspan":"6'1\"","standingVertical":28,"runningVertical":36,"standingReach":"7'10\"","relation":""},
+      {"name":"Jovan Elijah Banks","position":"F","age":24,"height":"6'7\"","weight":225,"wingspan":"6'10\"","standingVertical":32,"runningVertical":41,"standingReach":"8'6\"","relation":""},
+      {"name":"Malik Christopher Stone","position":"F","age":21,"height":"6'5\"","weight":215,"wingspan":"6'8\"","standingVertical":31,"runningVertical":39,"standingReach":"8'4\"","relation":""},
+      {"name":"Ezra Nathaniel Rivers","position":"C","age":27,"height":"6'11\"","weight":250,"wingspan":"7'4\"","standingVertical":33,"runningVertical":42,"standingReach":"9'0\"","relation":""},
+      {"name":"Landon Kai Frost","position":"G","age":20,"height":"6'0\"","weight":180,"wingspan":"6'2\"","standingVertical":29,"runningVertical":37,"standingReach":"7'11\"","relation":""},
+      {"name":"Nolan Isaiah Pierce","position":"F","age":23,"height":"6'6\"","weight":220,"wingspan":"6'9\"","standingVertical":32,"runningVertical":40,"standingReach":"8'5\"","relation":""},
+      {"name":"Kieran Alexander Wallace","position":"C","age":28,"height":"7'0\"","weight":255,"wingspan":"7'5\"","standingVertical":34,"runningVertical":43,"standingReach":"9'1\"","relation":""},
+      {"name":"Dante Xavier Avery","position":"G","age":19,"height":"6'2\"","weight":195,"wingspan":"6'4\"","standingVertical":30,"runningVertical":38,"standingReach":"8'0\"","relation":""},
+      {"name":"Micah Samuel Vaughn","position":"F","age":26,"height":"6'8\"","weight":230,"wingspan":"6'11\"","standingVertical":32,"runningVertical":41,"standingReach":"8'7\"","relation":""},
+      {"name":"Raheem Oliver Santiago","position":"G","age":18,"height":"6'0\"","weight":185,"wingspan":"6'2\"","standingVertical":28,"runningVertical":36,"standingReach":"7'10\"","relation":"brother of Malik Santiago"},
+      {"name":"Elias Jonathan Thornton","position":"F","age":25,"height":"6'7\"","weight":225,"wingspan":"6'10\"","standingVertical":32,"runningVertical":41,"standingReach":"8'6\"","relation":""}
+    ]
+  },
+  {
+    "teamName":"Barrow Arctic Foxes",
+    "coach":"Cynthia Louise Aurora",
+    "players":[
+      {"name":"Jace Anthony Monroe","position":"G","age":20,"height":"6'0\"","weight":185,"wingspan":"6'2\"","standingVertical":29,"runningVertical":37,"standingReach":"7'11\"","relation":""},
+      {"name":"Tavon Elijah Griffin","position":"F","age":23,"height":"6'5\"","weight":220,"wingspan":"6'8\"","standingVertical":31,"runningVertical":39,"standingReach":"8'4\"","relation":""},
+      {"name":"Lennox Gabriel Perry","position":"C","age":28,"height":"6'10\"","weight":245,"wingspan":"7'3\"","standingVertical":33,"runningVertical":42,"standingReach":"8'11\"","relation":""},
+      {"name":"Marcel Dominic Banks","position":"G","age":22,"height":"6'1\"","weight":190,"wingspan":"6'3\"","standingVertical":30,"runningVertical":38,"standingReach":"8'0\"","relation":""},
+      {"name":"Isaias Rafael Caldwell","position":"F","age":21,"height":"6'6\"","weight":225,"wingspan":"6'9\"","standingVertical":32,"runningVertical":40,"standingReach":"8'5\"","relation":""},
+      {"name":"Tyrese Andre Fulton","position":"G","age":18,"height":"6'2\"","weight":190,"wingspan":"6'4\"","standingVertical":30,"runningVertical":38,"standingReach":"8'0\"","relation":"son of coach"},
+      {"name":"Orion Malachi Webb","position":"F","age":24,"height":"6'7\"","weight":230,"wingspan":"6'10\"","standingVertical":32,"runningVertical":41,"standingReach":"8'6\"","relation":""},
+      {"name":"Camden Xavier Rios","position":"C","age":27,"height":"6'11\"","weight":250,"wingspan":"7'4\"","standingVertical":34,"runningVertical":43,"standingReach":"9'0\"","relation":""},
+      {"name":"Arian Joel Fox","position":"G","age":19,"height":"6'0\"","weight":185,"wingspan":"6'2\"","standingVertical":29,"runningVertical":37,"standingReach":"7'11\"","relation":""},
+      {"name":"Dante Kylan Cruz","position":"F","age":26,"height":"6'8\"","weight":230,"wingspan":"6'11\"","standingVertical":32,"runningVertical":41,"standingReach":"8'7\"","relation":""},
+      {"name":"Malcolm Isaiah Freeman","position":"C","age":25,"height":"6'9\"","weight":235,"wingspan":"7'0\"","standingVertical":33,"runningVertical":42,"standingReach":"8'10\"","relation":""},
+      {"name":"Raheem Oliver Brooks","position":"G","age":21,"height":"6'2\"","weight":195,"wingspan":"6'4\"","standingVertical":30,"runningVertical":38,"standingReach":"8'0\"","relation":""}
+    ]
+  }
+  // Teams 43–60 continue here in the same format
+][
+  {
+    "teamName":"Homer Volcano Hawks",
+    "coach":"Gregory Allen Firestone",
+    "players":[
+      {"name":"Tyrell Marcus Firestone","position":"G","age":22,"height":"6'1\"","weight":190,"wingspan":"6'4\"","standingVertical":30,"runningVertical":38,"standingReach":"8'0\"","relation":""},
+      {"name":"Kael Antonio Ember","position":"G","age":19,"height":"5'11\"","weight":185,"wingspan":"6'1\"","standingVertical":28,"runningVertical":36,"standingReach":"7'10\"","relation":""},
+      {"name":"Jovan Elijah Lava","position":"F","age":24,"height":"6'7\"","weight":225,"wingspan":"6'10\"","standingVertical":32,"runningVertical":41,"standingReach":"8'6\"","relation":""},
+      {"name":"Malik Christopher Ash","position":"F","age":21,"height":"6'5\"","weight":215,"wingspan":"6'8\"","standingVertical":31,"runningVertical":39,"standingReach":"8'4\"","relation":""},
+      {"name":"Ezra Nathaniel Crater","position":"C","age":27,"height":"6'11\"","weight":250,"wingspan":"7'4\"","standingVertical":33,"runningVertical":42,"standingReach":"9'0\"","relation":""},
+      {"name":"Landon Kai Smoke","position":"G","age":20,"height":"6'0\"","weight":180,"wingspan":"6'2\"","standingVertical":29,"runningVertical":37,"standingReach":"7'11\"","relation":""},
+      {"name":"Nolan Isaiah Magma","position":"F","age":23,"height":"6'6\"","weight":220,"wingspan":"6'9\"","standingVertical":32,"runningVertical":40,"standingReach":"8'5\"","relation":""},
+      {"name":"Kieran Alexander Pyre","position":"C","age":28,"height":"7'0\"","weight":255,"wingspan":"7'5\"","standingVertical":34,"runningVertical":43,"standingReach":"9'1\"","relation":""},
+      {"name":"Dante Xavier Volcano","position":"G","age":19,"height":"6'2\"","weight":195,"wingspan":"6'4\"","standingVertical":30,"runningVertical":38,"standingReach":"8'0\"","relation":""},
+      {"name":"Micah Samuel Frost","position":"F","age":26,"height":"6'8\"","weight":230,"wingspan":"6'11\"","standingVertical":32,"runningVertical":41,"standingReach":"8'7\"","relation":""},
+      {"name":"Raheem Oliver Firestone","position":"G","age":18,"height":"6'0\"","weight":185,"wingspan":"6'2\"","standingVertical":28,"runningVertical":36,"standingReach":"7'10\"","relation":"son of coach"},
+      {"name":"Elias Jonathan Ember","position":"F","age":25,"height":"6'7\"","weight":225,"wingspan":"6'10\"","standingVertical":32,"runningVertical":41,"standingReach":"8'6\"","relation":""}
+    ]
+  },
+  {
+    "teamName":"Valdez Glacier Giants",
+    "coach":"Patricia Lynn Frost",
+    "players":[
+      {"name":"Jace Anthony Glacier","position":"G","age":20,"height":"6'0\"","weight":185,"wingspan":"6'2\"","standingVertical":29,"runningVertical":37,"standingReach":"7'11\"","relation":""},
+      {"name":"Tavon Elijah Frost","position":"F","age":23,"height":"6'5\"","weight":220,"wingspan":"6'8\"","standingVertical":31,"runningVertical":39,"standingReach":"8'4\"","relation":""},
+      {"name":"Lennox Gabriel Ice","position":"C","age":28,"height":"6'10\"","weight":245,"wingspan":"7'3\"","standingVertical":33,"runningVertical":42,"standingReach":"8'11\"","relation":""},
+      {"name":"Marcel Dominic Glacier","position":"G","age":22,"height":"6'1\"","weight":190,"wingspan":"6'3\"","standingVertical":30,"runningVertical":38,"standingReach":"8'0\"","relation":""},
+      {"name":"Isaias Rafael Frost","position":"F","age":21,"height":"6'6\"","weight":225,"wingspan":"6'9\"","standingVertical":32,"runningVertical":40,"standingReach":"8'5\"","relation":""},
+      {"name":"Tyrese Andre Glacier","position":"G","age":18,"height":"6'2\"","weight":190,"wingspan":"6'4\"","standingVertical":30,"runningVertical":38,"standingReach":"8'0\"","relation":"son of coach"},
+      {"name":"Orion Malachi Frost","position":"F","age":24,"height":"6'7\"","weight":230,"wingspan":"6'10\"","standingVertical":32,"runningVertical":41,"standingReach":"8'6\"","relation":""},
+      {"name":"Camden Xavier Ice","position":"C","age":27,"height":"6'11\"","weight":250,"wingspan":"7'4\"","standingVertical":34,"runningVertical":43,"standingReach":"9'0\"","relation":""},
+      {"name":"Arian Joel Glacier","position":"G","age":19,"height":"6'0\"","weight":185,"wingspan":"6'2\"","standingVertical":29,"runningVertical":37,"standingReach":"7'11\"","relation":""},
+      {"name":"Dante Kylan Frost","position":"F","age":26,"height":"6'8\"","weight":230,"wingspan":"6'11\"","standingVertical":32,"runningVertical":41,"standingReach":"8'7\"","relation":""},
+      {"name":"Malcolm Isaiah Ice","position":"C","age":25,"height":"6'9\"","weight":235,"wingspan":"7'0\"","standingVertical":33,"runningVertical":42,"standingReach":"8'10\"","relation":""},
+      {"name":"Raheem Oliver Glacier","position":"G","age":21,"height":"6'2\"","weight":195,"wingspan":"6'4\"","standingVertical":30,"runningVertical":38,"standingReach":"8'0\"","relation":""}
+    ]
+  }
+  // Teams 63–80 continue here in the same format
+][
+  {
+    "teamName":"Sitka Totem Titans",
+    "coach":"Leonard James Raven",
+    "players":[
+      {"name":"Tyrell Marcus Raven","position":"G","age":22,"height":"6'1\"","weight":190,"wingspan":"6'4\"","standingVertical":30,"runningVertical":38,"standingReach":"8'0\"","relation":""},
+      {"name":"Kael Antonio Eagle","position":"G","age":19,"height":"5'11\"","weight":185,"wingspan":"6'1\"","standingVertical":28,"runningVertical":36,"standingReach":"7'10\"","relation":""},
+      {"name":"Jovan Elijah Bear","position":"F","age":24,"height":"6'7\"","weight":225,"wingspan":"6'10\"","standingVertical":32,"runningVertical":41,"standingReach":"8'6\"","relation":""},
+      {"name":"Malik Christopher Raven","position":"F","age":21,"height":"6'5\"","weight":215,"wingspan":"6'8\"","standingVertical":31,"runningVertical":39,"standingReach":"8'4\"","relation":""},
+      {"name":"Ezra Nathaniel Wolf","position":"C","age":27,"height":"6'11\"","weight":250,"wingspan":"7'4\"","standingVertical":33,"runningVertical":42,"standingReach":"9'0\"","relation":""},
+      {"name":"Landon Kai Raven","position":"G","age":20,"height":"6'0\"","weight":180,"wingspan":"6'2\"","standingVertical":29,"runningVertical":37,"standingReach":"7'11\"","relation":""},
+      {"name":"Nolan Isaiah Bear","position":"F","age":23,"height":"6'6\"","weight":220,"wingspan":"6'9\"","standingVertical":32,"runningVertical":40,"standingReach":"8'5\"","relation":""},
+      {"name":"Kieran Alexander Raven","position":"C","age":28,"height":"7'0\"","weight":255,"wingspan":"7'5\"","standingVertical":34,"runningVertical":43,"standingReach":"9'1\"","relation":""},
+      {"name":"Dante Xavier Raven","position":"G","age":19,"height":"6'2\"","weight":195,"wingspan":"6'4\"","standingVertical":30,"runningVertical":38,"standingReach":"8'0\"","relation":""},
+      {"name":"Micah Samuel Wolf","position":"F","age":26,"height":"6'8\"","weight":230,"wingspan":"6'11\"","standingVertical":32,"runningVertical":41,"standingReach":"8'7\"","relation":""},
+      {"name":"Raheem Oliver Raven","position":"G","age":18,"height":"6'0\"","weight":185,"wingspan":"6'2\"","standingVertical":28,"runningVertical":36,"standingReach":"7'10\"","relation":"son of coach"},
+      {"name":"Elias Jonathan Raven","position":"F","age":25,"height":"6'7\"","weight":225,"wingspan":"6'10\"","standingVertical":32,"runningVertical":41,"standingReach":"8'6\"","relation":""}
+    ]
+  },
+  {
+    "teamName":"Ketchikan Rainforest Raptors",
+    "coach":"Sandra Lynn Timber",
+    "players":[
+      {"name":"Jace Anthony Timber","position":"G","age":20,"height":"6'0\"","weight":185,"wingspan":"6'2\"","standingVertical":29,"runningVertical":37,"standingReach":"7'11\"","relation":""},
+      {"name":"Tavon Elijah Pine","position":"F","age":23,"height":"6'5\"","weight":220,"wingspan":"6'8\"","standingVertical":31,"runningVertical":39,"standingReach":"8'4\"","relation":""},
+      {"name":"Lennox Gabriel Cedar","position":"C","age":28,"height":"6'10\"","weight":245,"wingspan":"7'3\"","standingVertical":33,"runningVertical":42,"standingReach":"8'11\"","relation":""},
+      {"name":"Marcel Dominic Maple","position":"G","age":22,"height":"6'1\"","weight":190,"wingspan":"6'3\"","standingVertical":30,"runningVertical":38,"standingReach":"8'0\"","relation":""},
+      {"name":"Isaias Rafael Spruce","position":"F","age":21,"height":"6'6\"","weight":225,"wingspan":"6'9\"","standingVertical":32,"runningVertical":40,"standingReach":"8'5\"","relation":""},
+      {"name":"Tyrese Andre Pine","position":"G","age":18,"height":"6'2\"","weight":190,"wingspan":"6'4\"","standingVertical":30,"runningVertical":38,"standingReach":"8'0\"","relation":"son of coach"},
+      {"name":"Orion Malachi Spruce","position":"F","age":24,"height":"6'7\"","weight":230,"wingspan":"6'10\"","standingVertical":32,"runningVertical":41,"standingReach":"8'6\"","relation":""},
+      {"name":"Camden Xavier Cedar","position":"C","age":27,"height":"6'11\"","weight":250,"wingspan":"7'4\"","standingVertical":34,"runningVertical":43,"standingReach":"9'0\"","relation":""},
+      {"name":"Arian Joel Maple","position":"G","age":19,"height":"6'0\"","weight":185,"wingspan":"6'2\"","standingVertical":29,"runningVertical":37,"standingReach":"7'11\"","relation":""},
+      {"name":"Dante Kylan Timber","position":"F","age":26,"height":"6'8\"","weight":230,"wingspan":"6'11\"","standingVertical":32,"runningVertical":41,"standingReach":"8'7\"","relation":""},
+      {"name":"Malcolm Isaiah Cedar","position":"C","age":25,"height":"6'9\"","weight":235,"wingspan":"7'0\"","standingVertical":33,"runningVertical":42,"standingReach":"8'10\"","relation":""},
+      {"name":"Raheem Oliver Maple","position":"G","age":21,"height":"6'2\"","weight":195,"wingspan":"6'4\"","standingVertical":30,"runningVertical":38,"standingReach":"8'0\"","relation":""}
+    ]
+  }
+  // Teams 83–100 continue here in the same format
+]
